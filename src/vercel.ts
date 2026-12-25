@@ -1,8 +1,8 @@
 import { NestFactory } from '@nestjs/core';
 import { ExpressAdapter } from '@nestjs/platform-express';
 import express, { Express, Request, Response } from 'express';
-import { AppModule } from '../src/app.module';
-import { configureNestApp } from '../src/main';
+import { AppModule } from './app.module';
+import { configureNestApp } from './main';
 
 let cachedServer: Promise<Express> | null = null;
 
@@ -18,7 +18,10 @@ async function getServer(): Promise<Express> {
       configureNestApp(app);
       await app.init();
       return expressApp;
-    })();
+    })().catch((err) => {
+      cachedServer = null;
+      throw err;
+    });
   }
   return cachedServer;
 }
