@@ -7,7 +7,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "build": "nest build",
-    "vercel-build": "nest build && esbuild dist/vercel.js --bundle --platform=node --format=cjs --keep-names --banner:js=\"const __importMetaUrl = require('url').pathToFileURL(__filename).href;\" --define:import.meta.url=__importMetaUrl --outfile=api/index.js --external:mongoose --external:argon2 --external:@nestjs/microservices --external:@nestjs/microservices/microservices-module --external:class-transformer/storage --external:swagger-ui-dist --external:@fastify/static",
+    "vercel-build": "nest build && esbuild dist/vercel.js --bundle --platform=node --format=cjs --keep-names --banner:js=\"const __importMetaUrl = require('url').pathToFileURL(__filename).href;\" --define:import.meta.url=__importMetaUrl --outfile=api/index.js --external:argon2 --external:@nestjs/microservices --external:@nestjs/microservices/microservices-module --external:class-transformer/storage --external:swagger-ui-dist --external:@fastify/static",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
     "start:dev": "nest start --watch",
