@@ -44,18 +44,20 @@ export function configureNestApp(app: INestApplication): void {
     app.get(ResponseInterceptor),
   );
 
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle('Pharmez Multi-Pharmacy Management API')
-    .setDescription(
-      'Production-oriented NestJS + MongoDB REST & Socket.IO backend for Customer, Pharmacy, Delivery, Support & Admin portals.',
-    )
-    .setVersion('1.0.0')
-    .addBearerAuth()
-    .addCookieAuth('access_token')
-    .build();
+  if (!process.env.VERCEL) {
+    const swaggerConfig = new DocumentBuilder()
+      .setTitle('Pharmez Multi-Pharmacy Management API')
+      .setDescription(
+        'Production-oriented NestJS + MongoDB REST & Socket.IO backend for Customer, Pharmacy, Delivery, Support & Admin portals.',
+      )
+      .setVersion('1.0.0')
+      .addBearerAuth()
+      .addCookieAuth('access_token')
+      .build();
 
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/v1/docs', app, document);
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup('api/v1/docs', app, document);
+  }
 }
 
 async function bootstrap() {
